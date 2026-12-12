@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Demos | Prisma Digital</title>
+  <meta name="description" content="Explore modelos de Landing Pages de alta conversão da Prisma Digital. Sites rápidos, responsivos e prontos para vender no WhatsApp." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (títulos) e Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            prisma: {
+              dark: '#0B1120',
+              navy: '#0F172A',
+              royal: '#2563EB',
+              cyan: '#06B6D4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Ajustes finos de scrollbar e animações sutis */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== CABEÇALHO FIXO (STICKY) ==================== -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
+      <!-- Logo Prisma Digital + Subtítulo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 p-2 shadow-lg shadow-blue-600/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <!-- Logo Geométrico de Prisma em SVG -->
+          <svg viewBox="0 0 32 32" fill="none" class="w-full h-full text-white" aria-hidden="true">
+            <path d="M16 3L29 26H3L16 3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 3L21 26" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.8"/>
+            <path d="M16 14L29 26" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.5"/>
+            <path d="M16 14L3 26" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+            Prisma <span class="text-cyan-400">Digital</span>
+          </div>
+          <div class="text-[11px] sm:text-xs text-slate-400 font-medium tracking-wide uppercase">
+            Catálogo de Demos
+          </div>
+        </div>
+      </a>
+
+      <!-- Ações do Cabeçalho -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a
+          href="https://www.prismadigital.net.br"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-slate-800/70"
+        >
+          <span>Portal Principal</span>
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+
+        <a
+          id="header-cta-wpp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md shadow-blue-600/25 transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Solicitar Orçamento</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden bg-slate-950 text-white pt-12 pb-14 sm:pt-16 sm:pb-20">
+    <!-- Brilhos decorativos sutis -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-gradient-to-r from-blue-600/25 via-cyan-500/20 to-indigo-600/25 blur-3xl rounded-full"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        Vitrine Oficial de Projetos Publicados
+      </div>
+
+      <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white max-w-3xl mx-auto leading-[1.15]">
+        Modelos de Landing Pages prontas para <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">vender no WhatsApp</span>
+      </h1>
+
+      <p class="mt-4 sm:mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Explore demonstrações reais desenvolvidas pela Prisma Digital. Todos os projetos são ultrarrápidos, 100% responsivos e totalmente personalizáveis para a identidade do seu negócio.
+      </p>
+
+      <!-- Botão Único Contrastante no Hero -->
+      <div class="mt-7 flex justify-center">
+        <a
+          id="hero-cta-wpp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 transition-all active:scale-95"
+        >
+          <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Quero minha Landing Page no WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Contadores Dinâmicos -->
+      <div class="mt-8 sm:mt-10 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto">
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 backdrop-blur">
+          <div id="stat-total-modelos" class="font-display font-extrabold text-2xl sm:text-3xl text-white">0</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Modelos no ar</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 backdrop-blur">
+          <div id="stat-total-categorias" class="font-display font-extrabold text-2xl sm:text-3xl text-cyan-400">0</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Nichos ativos</div>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-4 backdrop-blur">
+          <div class="font-display font-extrabold text-2xl sm:text-3xl text-blue-400">100%</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Mobile First</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FILTROS E BUSCA ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10 pb-20">
+    <div class="bg-white rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-200/80 p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Barra de Busca -->
+        <div class="relative w-full lg:w-80 shrink-0">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar por nicho, recurso ou nome..."
+            class="w-full pl-11 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            title="Limpar busca"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filtros por Categoria (Gerados dinamicamente) -->
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <!-- Botões injetados via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador de resultados -->
+    <div class="mt-6 mb-4 flex items-center justify-between text-sm text-slate-500">
+      <p id="results-count">Carregando modelos...</p>
+      <span class="hidden sm:inline text-xs text-slate-400">Clique em "Ver Demo" para testar Desktop e Mobile</span>
+    </div>
+
+    <!-- ==================== GRID DE CARDS ==================== -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injetados via JS -->
+    </div>
+
+    <!-- Estado Vazio (quando a busca não encontra nada) -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm mt-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-lg text-slate-900">Nenhum modelo encontrado</h3>
+      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+        Não encontramos projetos com esse termo. Tente buscar por outra palavra-chave ou limpe os filtros para ver todo o catálogo.
+      </p>
+      <button
+        id="reset-filters-btn"
+        type="button"
+        class="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"
+      >
+        Mostrar todos os modelos
+      </button>
+    </div>
+
+    <!-- ==================== SEÇÃO CTA FINAL ==================== -->
+    <section class="mt-16 sm:mt-20 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 p-8 sm:p-12 text-center text-white relative overflow-hidden border border-slate-800 shadow-xl">
+      <div class="pointer-events-none absolute -right-20 -bottom-20 w-72 h-72 bg-cyan-500/20 blur-3xl rounded-full"></div>
+      <div class="pointer-events-none absolute -left-20 -top-20 w-72 h-72 bg-blue-600/20 blur-3xl rounded-full"></div>
+
+      <div class="relative max-w-2xl mx-auto">
+        <span class="inline-block text-xs font-semibold uppercase tracking-widest text-cyan-400 mb-3">
+          Projeto Sob Medida
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight">
+          Quer um modelo exclusivo para o seu negócio?
+        </h2>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+          Adaptamos qualquer estrutura deste catálogo para a sua marca ou criamos uma Landing Page do zero focada em gerar leads e vendas diretas no seu WhatsApp.
+        </p>
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            id="footer-cta-wpp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/20 transition-all active:scale-95"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Falar no WhatsApp Agora</span>
+          </a>
+          <a
+            href="https://www.prismadigital.net.br"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-colors"
+          >
+            Conhecer a Prisma Digital
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 p-1.5 flex items-center justify-center">
+          <svg viewBox="0 0 32 32" fill="none" class="w-full h-full text-white" aria-hidden="true">
+            <path d="M16 3L29 26H3L16 3Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold text-slate-800">Prisma Digital</span>
+        <span class="text-slate-300">|</span>
+        <span>&copy; 2026 Todos os direitos reservados. Atualizado em 12/12/2026.</span>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <a href="https://www.prismadigital.net.br" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors font-medium">
+          prismadigital.net.br
+        </a>
+        <a href="https://instagram.com/prisma.digital.tec" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors font-medium">
+          @prisma.digital.tec
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE PRÉVIA INTERATIVA ==================== -->
+  <div
+    id="preview-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-2 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Barra superior do Modal -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-950 border-b border-slate-800 text-white">
+        <div class="min-w-0 flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <div class="truncate">
+            <h3 id="modal-title" class="font-display font-bold text-sm sm:text-base truncate">Prévia do Modelo</h3>
+            <p id="modal-url-display" class="text-xs text-slate-400 truncate"></p>
+          </div>
+        </div>
+
+        <!-- Alternador Desktop / Mobile -->
+        <div class="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1">
+          <button
+            id="btn-view-desktop"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="hidden sm:inline">Desktop</span>
+          </button>
+          <button
+            id="btn-view-mobile"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span class="hidden sm:inline">Mobile (375px)</span>
+          </button>
+        </div>
+
+        <!-- Ações do Modal -->
+        <div class="flex items-center gap-2">
+          <a
+            id="modal-open-external"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition-colors"
+          >
+            <span>Abrir em nova aba</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button
+            id="close-modal-btn"
+            type="button"
+            aria-label="Fechar prévia"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Área do Iframe -->
+      <div class="flex-1 bg-slate-800/80 flex items-center justify-center overflow-auto p-2 sm:p-4 relative">
+        <!-- Loader -->
+        <div id="iframe-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/70 z-10 pointer-events-none">
+          <div class="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin mb-2"></div>
+          <span class="text-xs text-slate-300">Carregando demonstração...</span>
+        </div>
+
+        <div id="iframe-wrapper" class="w-full h-full bg-white rounded-xl overflow-hidden shadow-2xl transition-all duration-300 border border-slate-700">
+          <iframe
+            id="preview-iframe"
+            src="about:blank"
+            title="Prévia da Landing Page"
+            class="w-full h-full border-0 bg-white"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CONFIGURAÇÕES EDITÁVEIS — PRISMA DIGITAL
+     * =========================================================================
+     * Altere apenas o número abaixo (com DDI 55 + DDD + número, somente dígitos).
+     */
+    const WHATSAPP_NUMERO = "5512981411069";
+
+    /**
+     * Lista oficial dos 12 projetos publicados.
+     * - Para usar um print real em vez do mockup automático, preencha o campo `imagem`
+     *   com o caminho da foto (ex: "./prints/odonto.webp" ou uma URL externa).
+     */
+    const PROJETOS = [
+      {
+        id: "portal-prisma-digital",
+        nome: "Portal Principal Prisma Digital",
+        categoria: "Institucional & Portfólio",
+        url: "https://www.prismadigital.net.br",
+        descricao: "Hub oficial da Prisma Digital com soluções digitais, SaaS e serviços.",
+        tags: ["Institucional", "Hub Digital"],
+        imagem: "",
+        tema: {
+          bg: "from-slate-900 to-blue-900",
+          accent: "bg-cyan-400",
+          icone: "prism"
+        }
+      },
+      {
+        id: "blog-prisma-digital",
+        nome: "Blog Prisma Digital",
+        categoria: "Institucional & Portfólio",
+        url: "https://blog.prismadigital.net.br",
+        descricao: "Canal de conteúdo, artigos e materiais educativos da Prisma Digital.",
+        tags: ["Conteúdo", "SEO", "Blog"],
+        imagem: "",
+        tema: {
+          bg: "from-blue-700 to-slate-800",
+          accent: "bg-sky-300",
+          icone: "news"
+        }
+      },
+      {
+        id: "danny-portfolio-pessoal",
+        nome: "Danny — Portfólio Pessoal",
+        categoria: "Institucional & Portfólio",
+        url: "https://danny.prismadigital.net.br",
+        descricao: "Página pessoal de apresentação profissional e portfólio de projetos.",
+        tags: ["Portfólio", "Autoridade"],
+        imagem: "",
+        tema: {
+          bg: "from-slate-900 to-blue-700",
+          accent: "bg-blue-400",
+          icone: "user"
+        }
+      },
+      {
+        id: "odonto-sorriso-vale",
+        nome: "Clínica Sorriso Vale (Odonto)",
+        categoria: "Saúde & Clínicas",
+        url: "https://odonto.prismadigital.net.br",
+        descricao: "Modelo para clínicas odontológicas com foco em agendamentos rápidos.",
+        tags: ["Odontologia", "Foco em WhatsApp"],
+        imagem: "",
+        tema: {
+          bg: "from-cyan-500 to-sky-700",
+          accent: "bg-cyan-300",
+          icone: "tooth"
+        }
+      },
+      {
+        id: "clinica-vitalis",
+        nome: "Clínica Vitalis",
+        categoria: "Saúde & Clínicas",
+        url: "https://clinica-medica-eight-mauve.vercel.app",
+        descricao: "Clínica médica multidisciplinar com vitrine de especialidades e agendamento.",
+        tags: ["Especialidades", "Agendamento"],
+        imagem: "",
+        tema: {
+          bg: "from-teal-500 to-emerald-700",
+          accent: "bg-emerald-300",
+          icone: "medical"
+        }
+      },
+      {
+        id: "dr-henrique-alencar",
+        nome: "Dr. Henrique Alencar",
+        categoria: "Saúde & Clínicas",
+        url: "https://medico-mu-sable.vercel.app",
+        descricao: "Landing page de autoridade para médico individual (cardiologia).",
+        tags: ["Cardiologia", "Autoridade Médica"],
+        imagem: "",
+        tema: {
+          bg: "from-slate-800 to-blue-950",
+          accent: "bg-amber-400",
+          icone: "heart"
+        }
+      },
+      {
+        id: "serra-dos-alves",
+        nome: "Serra dos Alves (Rafaela Morangos)",
+        categoria: "Varejo & Delivery",
+        url: "https://lp-serra-dos-alves.vercel.app",
+        descricao: "Vitrine de varejo local com cesta de pedidos integrada ao WhatsApp.",
+        tags: ["Com Cesta de Pedidos", "Varejo Local"],
+        imagem: "",
+        tema: {
+          bg: "from-rose-600 to-red-700",
+          accent: "bg-amber-200",
+          icone: "basket"
+        }
+      },
+      {
+        id: "ponto-limpo",
+        nome: "Ponto Limpo",
+        categoria: "Varejo & Delivery",
+        url: "https://ponto-limpo-pi.vercel.app",
+        descricao: "Catálogo de produtos de limpeza e descartáveis com montagem de pedido.",
+        tags: ["Com Cesta de Pedidos", "Atacado/Varejo"],
+        imagem: "",
+        tema: {
+          bg: "from-sky-400 to-blue-600",
+          accent: "bg-white",
+          icone: "sparkle"
+        }
+      },
+      {
+        id: "pet-friend",
+        nome: "Pet Friend",
+        categoria: "Varejo & Delivery",
+        url: "https://pet-friend-eta.vercel.app",
+        descricao: "Pet shop com cesta de produtos e agendamento de Banho & Tosa.",
+        tags: ["Com Cesta de Pedidos", "Banho & Tosa"],
+        imagem: "",
+        tema: {
+          bg: "from-orange-500 to-amber-700",
+          accent: "bg-amber-200",
+          icone: "paw"
+        }
+      },
+      {
+        id: "escola-horizonte-alegre",
+        nome: "Escola Horizonte Alegre",
+        categoria: "Educação & Infoprodutos",
+        url: "https://escola-horizonte-alegre.vercel.app",
+        descricao: "Landing page escolar em paleta azul e laranja com foco em proposta pedagógica e captação de matrículas.",
+        tags: ["Escolar", "Matrículas", "Foco em WhatsApp"],
+        imagem: "",
+        tema: {
+          bg: "from-blue-600 via-blue-700 to-orange-500",
+          accent: "bg-orange-400",
+          icone: "school"
+        }
+      },
+      {
+        id: "prof-rafael-andrade",
+        nome: "Prof. Rafael Andrade",
+        categoria: "Educação & Infoprodutos",
+        url: "https://aula-particular-hazel.vercel.app",
+        descricao: "Página para aulas particulares com tabela de pacotes e agendamento direto.",
+        tags: ["Aulas Particulares", "Simulador"],
+        imagem: "",
+        tema: {
+          bg: "from-indigo-600 to-indigo-900",
+          accent: "bg-amber-400",
+          icone: "book"
+        }
+      },
+      {
+        id: "diario-pei",
+        nome: "Diário PEI",
+        categoria: "Educação & Infoprodutos",
+        url: "https://diariopei.prismadigital.net.br",
+        descricao: "Landing page de vendas de SaaS educacional com alta conversão.",
+        tags: ["SaaS EdTech", "Alta Conversão"],
+        imagem: "",
+        tema: {
+          bg: "from-blue-600 to-violet-700",
+          accent: "bg-cyan-300",
+          icone: "layers"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO E ELEMENTOS DO DOM
+    // =========================================================================
+    const CATEGORIAS_ORDEM = [
+      "Todos",
+      "Saúde & Clínicas",
+      "Varejo & Delivery",
+      "Educação & Infoprodutos",
+      "Institucional & Portfólio"
+    ];
+
+    let categoriaAtiva = "Todos";
+    let termoBusca = "";
+
+    const gridEl = document.getElementById("projects-grid");
+    const filtersEl = document.getElementById("category-filters");
+    const searchInput = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const resultsCountEl = document.getElementById("results-count");
+    const emptyStateEl = document.getElementById("empty-state");
+    const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+    // Modal Elements
+    const previewModal = document.getElementById("preview-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalUrlDisplay = document.getElementById("modal-url-display");
+    const modalOpenExternal = document.getElementById("modal-open-external");
+    const previewIframe = document.getElementById("preview-iframe");
+    const iframeWrapper = document.getElementById("iframe-wrapper");
+    const iframeLoader = document.getElementById("iframe-loader");
+    const btnViewDesktop = document.getElementById("btn-view-desktop");
+    const btnViewMobile = document.getElementById("btn-view-mobile");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+
+    // =========================================================================
+    // FUNÇÕES AUXILIARES
+    // =========================================================================
+
+    /** Gera link do WhatsApp com mensagem codificada */
+    function gerarLinkWhatsApp(mensagem) {
+      return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+    }
+
+    /** Extrai domínio limpo para exibir no selo do mockup */
+    function extrairDominio(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch {
+        return url;
+      }
+    }
+
+    /** Retorna ícone SVG inline representativo para cada nicho do mockup */
+    function obterIconeMockup(tipo) {
+      const icones = {
+        tooth: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.5c-2.5 0-4.5 1.8-4.5 4.2 0 1.9.7 3.8 1.2 5.7.4 1.4.8 3.6 1.8 3.6.8 0 1-1.6 1.5-2.8.5 1.2.7 2.8 1.5 2.8 1 0 1.4-2.2 1.8-3.6.5-1.9 1.2-3.8 1.2-5.7 0-2.4-2-4.2-4.5-4.2z"/>`,
+        medical: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v12m6-6H6m15 0a9 9 0 11-18 0 9 9 0 0118 0z"/>`,
+        heart: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>`,
+        basket: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>`,
+        sparkle: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>`,
+        paw: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14c-2.5 0-4.5 1.8-4.5 3.8 0 1.2.9 2.2 2.2 2.2h4.6c1.3 0 2.2-1 2.2-2.2 0-2-2-3.8-4.5-3.8zM7.5 10.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm9 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM12 8.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>`,
+        school: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>`,
+        book: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>`,
+        layers: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>`,
+        prism: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3L21 19H3L12 3z"/>`,
+        news: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>`,
+        user: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>`
+      };
+      return icones[tipo] || icones.prism;
+    }
+
+    /** Renderiza a capa inteligente (imagem real ou mockup de navegador) */
+    function renderizarCapa(projeto) {
+      const dominio = extrairDominio(projeto.url);
+
+      if (projeto.imagem && projeto.imagem.trim() !== "") {
+        return `
+          <div class="relative h-48 bg-slate-100 overflow-hidden border-b border-slate-100">
+            <img
+              src="${projeto.imagem}"
+              alt="Prévia do projeto ${projeto.nome}"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <span class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur text-[11px] font-medium text-white">
+              ${dominio}
+            </span>
+          </div>
+        `;
+      }
+
+      // Mockup visual elegante em miniatura de janela de navegador
+      return `
+        <div class="relative h-48 bg-gradient-to-br ${projeto.tema.bg} p-4 flex flex-col justify-between overflow-hidden border-b border-slate-100">
+          <!-- Decoração sutil de fundo -->
+          <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+
+          <!-- Mini janela de navegador -->
+          <div class="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-xl overflow-hidden shadow-lg group-hover:scale-[1.02] transition-transform duration-300">
+            <!-- Barra do navegador -->
+            <div class="px-3 py-1.5 bg-slate-950/30 border-b border-white/10 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-400/90"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-300/90"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400/90"></span>
+              <span class="ml-2 text-[10px] text-white/80 font-mono truncate">${dominio}</span>
+            </div>
+
+            <!-- Conteúdo simulado da Hero -->
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <div class="space-y-1.5 flex-1">
+                <div class="w-14 h-2 rounded-full ${projeto.tema.accent} opacity-90"></div>
+                <div class="w-full h-2.5 rounded-full bg-white/80"></div>
+                <div class="w-3/4 h-2 rounded-full bg-white/40"></div>
+                <div class="pt-1.5 flex gap-1.5">
+                  <div class="w-16 h-4 rounded-md ${projeto.tema.accent} opacity-90"></div>
+                  <div class="w-12 h-4 rounded-md bg-white/20"></div>
+                </div>
+              </div>
+              <div class="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-white shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  ${obterIconeMockup(projeto.tema.icone)}
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selo inferior -->
+          <div class="relative flex items-center justify-between text-[11px] text-white/90 font-medium pt-2">
+            <span class="inline-flex items-center gap-1.5 bg-slate-950/35 px-2.5 py-1 rounded-lg backdrop-blur-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Online na Web
+            </span>
+            <span class="text-white/75 font-mono text-[10px]">Responsivo</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DE FILTROS E CARDS
+    // =========================================================================
+
+    function renderizarFiltros() {
+      filtersEl.innerHTML = CATEGORIAS_ORDEM.map((cat) => {
+        const count = cat === "Todos"
+          ? PROJETOS.length
+          : PROJETOS.filter((p) => p.categoria === cat).length;
+
+        const isActive = categoriaAtiva === cat;
+        const baseClasses = "shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer";
+        const activeClasses = isActive
+          ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+          : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900";
+        const badgeClasses = isActive
+          ? "bg-white/20 text-white"
+          : "bg-white text-slate-500";
+
+        return `
+          <button
+            type="button"
+            data-category="${cat}"
+            class="${baseClasses} ${activeClasses}"
+          >
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${badgeClasses}">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Eventos de clique nos filtros
+      filtersEl.querySelectorAll("button[data-category]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          categoriaAtiva = btn.getAttribute("data-category");
+          renderizarFiltros();
+          renderizarProjetos();
+        });
+      });
+    }
+
+    function renderizarProjetos() {
+      const termo = termoBusca.trim().toLowerCase();
+
+      const filtrados = PROJETOS.filter((p) => {
+        const matchCategoria = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
+        if (!matchCategoria) return false;
+        if (!termo) return true;
+
+        const textoBusca = [
+          p.nome,
+          p.categoria,
+          p.descricao,
+          ...p.tags
+        ].join(" ").toLowerCase();
+
+        return textoBusca.includes(termo);
+      });
+
+      // Atualiza contador de resultados
+      resultsCountEl.textContent =
+        filtrados.length === 1
+          ? "Exibindo 1 modelo encontrado"
+          : `Exibindo ${filtrados.length} de ${PROJETOS.length} modelos`;
+
+      if (filtrados.length === 0) {
+        gridEl.innerHTML = "";
+        emptyStateEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyStateEl.classList.add("hidden");
+
+      gridEl.innerHTML = filtrados.map((p) => {
+        const msgWpp = `Olá! Vi o modelo "${p.nome}" no catálogo da Prisma Digital e quero um parecido para o meu negócio.`;
+        const linkWpp = gerarLinkWhatsApp(msgWpp);
+
+        const tagsHtml = p.tags
+          .map((tag) => `<span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">${tag}</span>`)
+          .join("");
+
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:shadow-slate-200/70 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden animate-fade-in">
+            <!-- Capa Inteligente -->
+            ${renderizarCapa(p)}
+
+            <!-- Corpo do Card -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold tracking-wide">
+                  ${p.categoria}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
+                ${p.nome}
+              </h3>
+
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+                ${p.descricao}
+              </p>
+
+              <!-- Tags de Recursos -->
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${tagsHtml}
+              </div>
+
+              <!-- 2 Ações Principais -->
+              <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  data-preview-id="${p.id}"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                >
+                  <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span>Ver Demo</span>
+                </button>
+
+                <a
+                  href="${linkWpp}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-emerald-600/20 transition-all active:scale-[0.98]"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                  <span>Quero assim</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Conecta botões de Prévia ao Modal
+      gridEl.querySelectorAll("button[data-preview-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-preview-id");
+          const projeto = PROJETOS.find((item) => item.id === id);
+          if (projeto) abrirModalPrevia(projeto);
+        });
+      });
+    }
+
+    // =========================================================================
+    // CONTROLE DO MODAL DE PRÉVIA (DESKTOP / MOBILE)
+    // =========================================================================
+
+    function definirModoVisualizacao(modo) {
+      if (modo === "mobile") {
+        iframeWrapper.style.width = "375px";
+        iframeWrapper.style.maxWidth = "100%";
+        btnViewMobile.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition-colors";
+        btnViewDesktop.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors";
+      } else {
+        iframeWrapper.style.width = "100%";
+        iframeWrapper.style.maxWidth = "100%";
+        btnViewDesktop.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white transition-colors";
+        btnViewMobile.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors";
+      }
+    }
+
+    function abrirModalPrevia(projeto) {
+      modalTitle.textContent = projeto.nome;
+      modalUrlDisplay.textContent = projeto.url;
+      modalOpenExternal.href = projeto.url;
+      iframeLoader.classList.remove("hidden");
+
+      // Inicia em Desktop em telas maiores, ou Mobile em celulares
+      definirModoVisualizacao(window.innerWidth < 640 ? "mobile" : "desktop");
+
+      previewIframe.src = projeto.url;
+      previewModal.classList.remove("hidden");
+      previewModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function fecharModalPrevia() {
+      previewModal.classList.add("hidden");
+      previewModal.classList.remove("flex");
+      previewIframe.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+
+    previewIframe.addEventListener("load", () => {
+      iframeLoader.classList.add("hidden");
+    });
+
+    btnViewDesktop.addEventListener("click", () => definirModoVisualizacao("desktop"));
+    btnViewMobile.addEventListener("click", () => definirModoVisualizacao("mobile"));
+    closeModalBtn.addEventListener("click", fecharModalPrevia);
+
+    // Fecha modal ao clicar fora ou apertar ESC
+    previewModal.addEventListener("click", (e) => {
+      if (e.target === previewModal) fecharModalPrevia();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !previewModal.classList.contains("hidden")) {
+        fecharModalPrevia();
+      }
+    });
+
+    // =========================================================================
+    // EVENTOS DE BUSCA E INICIALIZAÇÃO
+    // =========================================================================
+
+    searchInput.addEventListener("input", (e) => {
+      termoBusca = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", termoBusca.length === 0);
+      renderizarProjetos();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      termoBusca = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      searchInput.focus();
+      renderizarProjetos();
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      categoriaAtiva = "Todos";
+      termoBusca = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderizarFiltros();
+      renderizarProjetos();
+    });
+
+    // Inicializa contadores, CTAs de WhatsApp e interface
+    function inicializar() {
+      const categoriasUnicas = new Set(PROJETOS.map((p) => p.categoria));
+      document.getElementById("stat-total-modelos").textContent = PROJETOS.length;
+      document.getElementById("stat-total-categorias").textContent = categoriasUnicas.size;
+
+      document.getElementById("header-cta-wpp").href = gerarLinkWhatsApp(
+        "Olá! Vim pelo Catálogo de Demos da Prisma Digital e gostaria de solicitar um orçamento para uma Landing Page."
+      );
+      document.getElementById("hero-cta-wpp").href = gerarLinkWhatsApp(
+        "Olá! Vi o Catálogo de Demos da Prisma Digital e quero uma Landing Page para o meu negócio."
+      );
+      document.getElementById("footer-cta-wpp").href = gerarLinkWhatsApp(
+        "Olá! Quero criar uma Landing Page exclusiva para o meu negócio com a Prisma Digital."
+      );
+
+      renderizarFiltros();
+      renderizarProjetos();
+    }
+
+    inicializar();
+  </script>
+</body>
+</html>
